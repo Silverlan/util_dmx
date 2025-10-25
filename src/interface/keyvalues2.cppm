@@ -9,10 +9,11 @@ module;
 #include <vector>
 #include <optional>
 #include <sstream>
-#include <fsys/filesystem.h>
-#include "definitions.hpp"
+#include <unordered_map>
 
 export module source_engine.dmx:keyvalues2;
+
+export import pragma.filesystem;
 
 export namespace source_engine::dmx {
 	class KeyValues2 {

@@ -1,19 +1,17 @@
 // SPDX-FileCopyrightText: (c) 2024 Silverlan <opensource@pragma-engine.com>
 // SPDX-License-Identifier: MIT
 
-#ifndef __UTIL_DMX_TYPES_HPP__
-#define __UTIL_DMX_TYPES_HPP__
+module;
 
 #include <cinttypes>
 #include <memory>
 #include <vector>
-#include <mathutil/umath.h>
-#include <mathutil/eulerangles.h>
-#include <mathutil/uquat.h>
-#include <mathutil/uvec.h>
-#include <mathutil/umat.h>
 
-namespace source_engine::dmx {
+export module source_engine.dmx:types;
+
+export import pragma.math;
+
+export namespace source_engine::dmx {
 	using Int = int32_t;
 	using Float = float;
 	using Bool = bool;
@@ -46,5 +44,3 @@ namespace source_engine::dmx {
 	using QuaternionArray = std::vector<Quaternion>;
 	using MatrixArray = std::vector<Matrix>;
 };
-
-#endif

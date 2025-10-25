@@ -3,15 +3,13 @@
 
 module;
 
-#include "dmx_types.hpp"
-#include <fsys/filesystem.h>
-#include <sharedutils/util_string.h>
-#include <sharedutils/util.h>
-#include <sharedutils/util_ifile.hpp>
-#include <mathutil/uvec.h>
-#include <mathutil/uquat.h>
 #include <unordered_set>
 #include <cassert>
+#include <cinttypes>
+#include <string>
+#include <vector>
+#include <memory>
+#include <functional>
 
 module source_engine.dmx;
 
