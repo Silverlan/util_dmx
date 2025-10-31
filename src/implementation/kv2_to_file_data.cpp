@@ -3,12 +3,6 @@
 
 module;
 
-#include <cstring>
-#include <vector>
-#include <string>
-#include <memory>
-#include <stdexcept>
-#include <unordered_map>
 
 module source_engine.dmx;
 

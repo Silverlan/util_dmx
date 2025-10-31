@@ -3,9 +3,6 @@
 
 module;
 
-#include <cinttypes>
-#include <memory>
-#include <vector>
 
 export module source_engine.dmx:types;
 

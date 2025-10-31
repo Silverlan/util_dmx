@@ -3,10 +3,6 @@
 
 module;
 
-#include <array>
-#include <cinttypes>
-#include <memory>
-#include <optional>
 
 module source_engine.dmx;
 

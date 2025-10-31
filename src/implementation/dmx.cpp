@@ -3,13 +3,7 @@
 
 module;
 
-#include <unordered_set>
 #include <cassert>
-#include <cinttypes>
-#include <string>
-#include <vector>
-#include <memory>
-#include <functional>
 
 module source_engine.dmx;
 

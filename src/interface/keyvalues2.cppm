@@ -3,13 +3,6 @@
 
 module;
 
-#include <cinttypes>
-#include <string>
-#include <memory>
-#include <vector>
-#include <optional>
-#include <sstream>
-#include <unordered_map>
 
 export module source_engine.dmx:keyvalues2;
 

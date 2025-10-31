@@ -3,13 +3,6 @@
 
 module;
 
-#include <memory>
-#include <string>
-#include <vector>
-#include <array>
-#include <sstream>
-#include <unordered_map>
-#include <unordered_set>
 
 export module source_engine.dmx;
 
