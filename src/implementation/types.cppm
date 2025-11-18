@@ -3,7 +3,6 @@
 
 module;
 
-
 export module source_engine.dmx:types;
 
 export import pragma.math;
