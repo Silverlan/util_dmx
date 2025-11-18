@@ -3,12 +3,10 @@
 
 module;
 
-#include <array>
-#include <sharedutils/util_ifile.hpp>
-
 module source_engine.dmx;
 
 import :keyvalues2;
+import pragma.filesystem;
 
 using namespace source_engine::dmx;
 

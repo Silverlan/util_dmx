@@ -3,16 +3,9 @@
 
 module;
 
-#include <cinttypes>
-#include <string>
-#include <memory>
-#include <vector>
-#include <optional>
-#include <sstream>
-#include <fsys/filesystem.h>
-#include "definitions.hpp"
-
 export module source_engine.dmx:keyvalues2;
+
+export import pragma.filesystem;
 
 export namespace source_engine::dmx {
 	class KeyValues2 {

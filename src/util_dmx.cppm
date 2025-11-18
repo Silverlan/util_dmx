@@ -3,19 +3,10 @@
 
 module;
 
-#include <memory>
-#include <string>
-#include <vector>
-#include <array>
-#include <sstream>
-#include <unordered_map>
-#include <unordered_set>
-#include "dmx_types.hpp"
-#include "definitions.hpp"
-
 export module source_engine.dmx;
 
 export import :keyvalues2;
+export import :types;
 
 export namespace source_engine::dmx {
 	enum class AttrType : uint32_t {

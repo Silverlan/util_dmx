@@ -3,14 +3,6 @@
 
 module;
 
-#include "dmx_types.hpp"
-#include <fsys/filesystem.h>
-#include <sharedutils/util_string.h>
-#include <sharedutils/util.h>
-#include <sharedutils/util_ifile.hpp>
-#include <mathutil/uvec.h>
-#include <mathutil/uquat.h>
-#include <unordered_set>
 #include <cassert>
 
 module source_engine.dmx;
@@ -371,7 +363,7 @@ template<class TArrayType,class TType>
 */
 std::shared_ptr<source_engine::dmx::Element> source_engine::dmx::Attribute::Get(const std::string &name) const
 {
-	static auto emptyElement = std::make_shared<source_engine::dmx::Element>();
+	static auto emptyElement = util::make_shared<source_engine::dmx::Element>();
 	if(type != AttrType::ElementArray)
 		return emptyElement;
 	auto &children = *static_cast<std::vector<std::shared_ptr<source_engine::dmx::Attribute>> *>(data.get());
@@ -564,7 +556,7 @@ std::shared_ptr<source_engine::dmx::Element> source_engine::dmx::Element::Get(co
 {
 	auto it = nameToChildElement.find(name);
 	if(it == nameToChildElement.end() || it->second.expired()) {
-		static auto emptyElement = std::make_shared<source_engine::dmx::Element>();
+		static auto emptyElement = util::make_shared<source_engine::dmx::Element>();
 		return emptyElement;
 	}
 	return it->second.lock();
@@ -682,7 +674,7 @@ std::shared_ptr<source_engine::dmx::FileData> source_engine::dmx::FileData::Load
 	std::vector<std::shared_ptr<source_engine::dmx::Element>> elements {}; // Temporary container which owns all elements; Will be discarded once elements have been assigned to their attributes
 	elements.reserve(numElements);
 	for(auto i = decltype(numElements) {0}; i < numElements; ++i) {
-		elements.push_back(std::make_shared<Element>());
+		elements.push_back(util::make_shared<Element>());
 		auto &el = elements.back();
 		el->type = dictionary.ReadString();
 		el->name = (encodingVersion >= 4) ? dictionary.ReadString() : dictionary.GetString();
@@ -691,7 +683,7 @@ std::shared_ptr<source_engine::dmx::FileData> source_engine::dmx::FileData::Load
 	}
 
 	auto fGetValue = [&f, &dictionary, encodingVersion, &fd](std::vector<std::shared_ptr<Element>> &elements, source_engine::dmx::AttrType type, bool bFromArray = false) -> std::shared_ptr<source_engine::dmx::Attribute> {
-		auto attr = std::make_shared<source_engine::dmx::Attribute>();
+		auto attr = util::make_shared<source_engine::dmx::Attribute>();
 		attr->type = type;
 		switch(type) {
 		case source_engine::dmx::AttrType::Element:
@@ -702,82 +694,82 @@ std::shared_ptr<source_engine::dmx::FileData> source_engine::dmx::FileData::Load
 				else if(elIdx == -2) {
 					if(elements.capacity() == elements.size())
 						elements.reserve(elements.size() + 100); // Reserve for potential future missing elements
-					elements.push_back(std::make_shared<Element>());
+					elements.push_back(util::make_shared<Element>());
 					auto &el = elements.back();
 					auto id = f->ReadString();
 					el->name = "Missing element";
 					//el->id = id; // TODO
-					attr->data = std::make_shared<ElementRef>(el);
+					attr->data = util::make_shared<ElementRef>(el);
 				}
 				else
-					attr->data = std::make_shared<ElementRef>(elements.at(elIdx));
+					attr->data = util::make_shared<ElementRef>(elements.at(elIdx));
 				break;
 			}
 		case source_engine::dmx::AttrType::String:
 			{
-				attr->data = std::make_shared<String>((encodingVersion < 4 || bFromArray) ? dictionary.GetString() : dictionary.ReadString());
+				attr->data = util::make_shared<String>((encodingVersion < 4 || bFromArray) ? dictionary.GetString() : dictionary.ReadString());
 				break;
 			}
 		case source_engine::dmx::AttrType::Int:
 			{
-				attr->data = std::make_shared<Int>(f->Read<Int>());
+				attr->data = util::make_shared<Int>(f->Read<Int>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Float:
 			{
-				attr->data = std::make_shared<Float>(f->Read<Float>());
+				attr->data = util::make_shared<Float>(f->Read<Float>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Bool:
 			{
-				attr->data = std::make_shared<Bool>(f->Read<Bool>());
+				attr->data = util::make_shared<Bool>(f->Read<Bool>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Vector2:
 			{
-				attr->data = std::make_shared<Vector2>(f->Read<Vector2>());
+				attr->data = util::make_shared<Vector2>(f->Read<Vector2>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Vector3:
 			{
-				attr->data = std::make_shared<Vector3>(f->Read<Vector3>());
+				attr->data = util::make_shared<Vector3>(f->Read<Vector3>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Angle:
 			{
 				auto v = f->Read<Vector3>();
-				attr->data = std::make_shared<EulerAngles>(EulerAngles(v.x, v.y, v.z));
+				attr->data = util::make_shared<EulerAngles>(EulerAngles(v.x, v.y, v.z));
 				break;
 			}
 		case source_engine::dmx::AttrType::Vector4:
 			{
-				attr->data = std::make_shared<Vector4>(f->Read<Vector4>());
+				attr->data = util::make_shared<Vector4>(f->Read<Vector4>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Quaternion:
 			{
-				attr->data = std::make_shared<Quat>(f->Read<Quat>());
+				attr->data = util::make_shared<Quat>(f->Read<Quat>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Matrix:
 			{
-				attr->data = std::make_shared<Mat4>(f->Read<Mat4>());
+				attr->data = util::make_shared<Mat4>(f->Read<Mat4>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Color:
 			{
-				attr->data = std::make_shared<Color>(f->Read<Color>());
+				attr->data = util::make_shared<Color>(f->Read<Color>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Time:
 			{
 				auto t = f->Read<int32_t>();
-				attr->data = std::make_shared<Time>(source_engine::dmx::get_time(t));
+				attr->data = util::make_shared<Time>(source_engine::dmx::get_time(t));
 				break;
 			}
 		case source_engine::dmx::AttrType::Binary:
 			{
-				attr->data = std::make_shared<Binary>();
+				attr->data = util::make_shared<Binary>();
 				auto &data = *static_cast<Binary *>(attr->data.get());
 				auto len = f->Read<int32_t>();
 				data.resize(len);
@@ -802,9 +794,9 @@ std::shared_ptr<source_engine::dmx::FileData> source_engine::dmx::FileData::Load
 				el.attributes[name] = fGetValue(fd->m_elements, attrType);
 			else if(source_engine::dmx::is_array_type(attrType)) {
 				auto singleType = source_engine::dmx::get_single_type(attrType);
-				auto &attr = el.attributes[name] = std::make_shared<source_engine::dmx::Attribute>();
+				auto &attr = el.attributes[name] = util::make_shared<source_engine::dmx::Attribute>();
 				attr->type = attrType;
-				attr->data = std::make_shared<std::vector<std::shared_ptr<source_engine::dmx::Attribute>>>();
+				attr->data = util::make_shared<std::vector<std::shared_ptr<source_engine::dmx::Attribute>>>();
 				auto &attributes = *static_cast<std::vector<std::shared_ptr<source_engine::dmx::Attribute>> *>(attr->data.get());
 
 				auto len = f->Read<int32_t>();
@@ -902,9 +894,9 @@ void source_engine::dmx::FileData::UpdateRootElement()
 	for(auto &el : m_elements)
 		fIterateChildren(*el);
 
-	auto attr = std::make_shared<Attribute>();
+	auto attr = util::make_shared<Attribute>();
 	attr->type = AttrType::Element;
-	attr->data = (m_elements.empty() == false) ? std::make_shared<source_engine::dmx::ElementRef>(m_elements.front()) : nullptr;
+	attr->data = (m_elements.empty() == false) ? util::make_shared<source_engine::dmx::ElementRef>(m_elements.front()) : nullptr;
 	m_rootAttribute = attr;
 }
 const std::vector<std::shared_ptr<source_engine::dmx::Element>> &source_engine::dmx::FileData::GetElements() const { return m_elements; }

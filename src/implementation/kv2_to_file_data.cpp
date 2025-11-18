@@ -3,12 +3,6 @@
 
 module;
 
-#include "dmx_types.hpp"
-#include <mathutil/uvec.h>
-#include <sharedutils/util.h>
-#include <sharedutils/util_string.h>
-#include <cstring>
-
 module source_engine.dmx;
 
 import :keyvalues2;
