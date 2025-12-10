@@ -109,7 +109,7 @@ bool KV2ToDMXConverter::KV2StringToDMXAttribute(const source_engine::dmx::KeyVal
 	else if(type == "color") {
 		outAttribute.type = source_engine::dmx::AttrType::Color;
 		source_engine::dmx::Color color {};
-		ustring::string_to_array<uint8_t, int32_t>(value, color.data(), atoi, color.size());
+		ustring::string_to_array<uint8_t>(value, color.data(), ustring::cstring_to_number<int8_t>, color.size());
 		outAttribute.data = std::make_shared<source_engine::dmx::Color>(color);
 	}
 	else if(type == "binary") {
