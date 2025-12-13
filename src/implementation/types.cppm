@@ -16,12 +16,12 @@ export namespace source_engine::dmx {
 	using Time = float;
 	// using ObjectId = ;
 	using Color = std::array<uint8_t, 4>;
-	using Vector2 = ::Vector2;
-	using Vector3 = ::Vector3;
-	using Vector4 = ::Vector4;
-	using Angle = ::EulerAngles;
-	using Quaternion = ::Quat;
-	using Matrix = ::Mat4;
+	using Vector2 = Vector2;
+	using Vector3 = Vector3;
+	using Vector4 = Vector4;
+	using Angle = EulerAngles;
+	using Quaternion = Quat;
+	using Matrix = Mat4;
 	using UInt64 = uint64_t;
 	using UInt8 = uint8_t;
 

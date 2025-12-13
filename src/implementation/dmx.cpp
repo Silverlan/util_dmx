@@ -258,7 +258,7 @@ source_engine::dmx::AttrType source_engine::dmx::get_id_type(const std::string &
 			throw std::runtime_error("Unsupported encoding version.");
 		return s_v3Attributes.at(id);
 	}
-	return source_engine::dmx::AttrType::None;
+	return AttrType::None;
 }
 
 static std::string attr_value_to_string(const void *data, source_engine::dmx::AttrType type)
@@ -284,7 +284,7 @@ static std::string attr_value_to_string(const void *data, source_engine::dmx::At
 	case source_engine::dmx::AttrType::Binary:
 		{
 			auto &v = *static_cast<const source_engine::dmx::Binary *>(data);
-			return util::get_pretty_bytes(v.size());
+			return pragma::util::get_pretty_bytes(v.size());
 		}
 	case source_engine::dmx::AttrType::Time:
 		return std::to_string(*static_cast<const source_engine::dmx::Time *>(data));
@@ -363,7 +363,7 @@ template<class TArrayType,class TType>
 */
 std::shared_ptr<source_engine::dmx::Element> source_engine::dmx::Attribute::Get(const std::string &name) const
 {
-	static auto emptyElement = util::make_shared<source_engine::dmx::Element>();
+	static auto emptyElement = pragma::util::make_shared<source_engine::dmx::Element>();
 	if(type != AttrType::ElementArray)
 		return emptyElement;
 	auto &children = *static_cast<std::vector<std::shared_ptr<source_engine::dmx::Attribute>> *>(data.get());
@@ -550,13 +550,13 @@ void source_engine::dmx::Attribute::DebugPrint(std::stringstream &ss, std::unord
 	elRef.lock()->DebugPrint(ss, iteratedObjects, t + '\t');
 }
 
-std::string source_engine::dmx::Element::GetGUIDAsString() const { return util::guid_to_string(GUID); }
+std::string source_engine::dmx::Element::GetGUIDAsString() const { return pragma::util::guid_to_string(GUID); }
 
 std::shared_ptr<source_engine::dmx::Element> source_engine::dmx::Element::Get(const std::string &name) const
 {
 	auto it = nameToChildElement.find(name);
 	if(it == nameToChildElement.end() || it->second.expired()) {
-		static auto emptyElement = util::make_shared<source_engine::dmx::Element>();
+		static auto emptyElement = pragma::util::make_shared<source_engine::dmx::Element>();
 		return emptyElement;
 	}
 	return it->second.lock();
@@ -610,7 +610,7 @@ std::shared_ptr<source_engine::dmx::FileData> source_engine::dmx::FileData::Load
 		throw std::runtime_error("DMX header not found!");
 
 	std::vector<std::string> headerData;
-	ustring::split(dmxHeader.header, headerData);
+	pragma::string::split(dmxHeader.header, headerData);
 
 	if(headerData.size() < 2 || headerData.at(1) != "dmx")
 		throw std::runtime_error("Not a valid dmx file!");
@@ -650,7 +650,7 @@ std::shared_ptr<source_engine::dmx::FileData> source_engine::dmx::FileData::Load
 		if((it - headerData.begin()) >= headerData.size() - 2)
 			return false;
 		val = *(it + 1);
-		version = util::to_int(*(it + 2));
+		version = pragma::util::to_int(*(it + 2));
 		return true;
 	};
 	std::string encoding {};
@@ -674,7 +674,7 @@ std::shared_ptr<source_engine::dmx::FileData> source_engine::dmx::FileData::Load
 	std::vector<std::shared_ptr<source_engine::dmx::Element>> elements {}; // Temporary container which owns all elements; Will be discarded once elements have been assigned to their attributes
 	elements.reserve(numElements);
 	for(auto i = decltype(numElements) {0}; i < numElements; ++i) {
-		elements.push_back(util::make_shared<Element>());
+		elements.push_back(pragma::util::make_shared<Element>());
 		auto &el = elements.back();
 		el->type = dictionary.ReadString();
 		el->name = (encodingVersion >= 4) ? dictionary.ReadString() : dictionary.GetString();
@@ -683,7 +683,7 @@ std::shared_ptr<source_engine::dmx::FileData> source_engine::dmx::FileData::Load
 	}
 
 	auto fGetValue = [&f, &dictionary, encodingVersion, &fd](std::vector<std::shared_ptr<Element>> &elements, source_engine::dmx::AttrType type, bool bFromArray = false) -> std::shared_ptr<source_engine::dmx::Attribute> {
-		auto attr = util::make_shared<source_engine::dmx::Attribute>();
+		auto attr = pragma::util::make_shared<source_engine::dmx::Attribute>();
 		attr->type = type;
 		switch(type) {
 		case source_engine::dmx::AttrType::Element:
@@ -694,82 +694,82 @@ std::shared_ptr<source_engine::dmx::FileData> source_engine::dmx::FileData::Load
 				else if(elIdx == -2) {
 					if(elements.capacity() == elements.size())
 						elements.reserve(elements.size() + 100); // Reserve for potential future missing elements
-					elements.push_back(util::make_shared<Element>());
+					elements.push_back(pragma::util::make_shared<Element>());
 					auto &el = elements.back();
 					auto id = f->ReadString();
 					el->name = "Missing element";
 					//el->id = id; // TODO
-					attr->data = util::make_shared<ElementRef>(el);
+					attr->data = pragma::util::make_shared<ElementRef>(el);
 				}
 				else
-					attr->data = util::make_shared<ElementRef>(elements.at(elIdx));
+					attr->data = pragma::util::make_shared<ElementRef>(elements.at(elIdx));
 				break;
 			}
 		case source_engine::dmx::AttrType::String:
 			{
-				attr->data = util::make_shared<String>((encodingVersion < 4 || bFromArray) ? dictionary.GetString() : dictionary.ReadString());
+				attr->data = pragma::util::make_shared<String>((encodingVersion < 4 || bFromArray) ? dictionary.GetString() : dictionary.ReadString());
 				break;
 			}
 		case source_engine::dmx::AttrType::Int:
 			{
-				attr->data = util::make_shared<Int>(f->Read<Int>());
+				attr->data = pragma::util::make_shared<Int>(f->Read<Int>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Float:
 			{
-				attr->data = util::make_shared<Float>(f->Read<Float>());
+				attr->data = pragma::util::make_shared<Float>(f->Read<Float>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Bool:
 			{
-				attr->data = util::make_shared<Bool>(f->Read<Bool>());
+				attr->data = pragma::util::make_shared<Bool>(f->Read<Bool>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Vector2:
 			{
-				attr->data = util::make_shared<Vector2>(f->Read<Vector2>());
+				attr->data = pragma::util::make_shared<Vector2>(f->Read<Vector2>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Vector3:
 			{
-				attr->data = util::make_shared<Vector3>(f->Read<Vector3>());
+				attr->data = pragma::util::make_shared<Vector3>(f->Read<Vector3>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Angle:
 			{
 				auto v = f->Read<Vector3>();
-				attr->data = util::make_shared<EulerAngles>(EulerAngles(v.x, v.y, v.z));
+				attr->data = pragma::util::make_shared<EulerAngles>(EulerAngles(v.x, v.y, v.z));
 				break;
 			}
 		case source_engine::dmx::AttrType::Vector4:
 			{
-				attr->data = util::make_shared<Vector4>(f->Read<Vector4>());
+				attr->data = pragma::util::make_shared<Vector4>(f->Read<Vector4>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Quaternion:
 			{
-				attr->data = util::make_shared<Quat>(f->Read<Quat>());
+				attr->data = pragma::util::make_shared<Quat>(f->Read<Quat>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Matrix:
 			{
-				attr->data = util::make_shared<Mat4>(f->Read<Mat4>());
+				attr->data = pragma::util::make_shared<Mat4>(f->Read<Mat4>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Color:
 			{
-				attr->data = util::make_shared<Color>(f->Read<Color>());
+				attr->data = pragma::util::make_shared<Color>(f->Read<Color>());
 				break;
 			}
 		case source_engine::dmx::AttrType::Time:
 			{
 				auto t = f->Read<int32_t>();
-				attr->data = util::make_shared<Time>(source_engine::dmx::get_time(t));
+				attr->data = pragma::util::make_shared<Time>(source_engine::dmx::get_time(t));
 				break;
 			}
 		case source_engine::dmx::AttrType::Binary:
 			{
-				attr->data = util::make_shared<Binary>();
+				attr->data = pragma::util::make_shared<Binary>();
 				auto &data = *static_cast<Binary *>(attr->data.get());
 				auto len = f->Read<int32_t>();
 				data.resize(len);
@@ -777,7 +777,7 @@ std::shared_ptr<source_engine::dmx::FileData> source_engine::dmx::FileData::Load
 				break;
 			}
 		default:
-			throw std::logic_error {"Unsupported DMX data type '" + std::to_string(umath::to_integral(type)) + "'"};
+			throw std::logic_error {"Unsupported DMX data type '" + std::to_string(pragma::math::to_integral(type)) + "'"};
 		}
 		return attr;
 	};
@@ -794,9 +794,9 @@ std::shared_ptr<source_engine::dmx::FileData> source_engine::dmx::FileData::Load
 				el.attributes[name] = fGetValue(fd->m_elements, attrType);
 			else if(source_engine::dmx::is_array_type(attrType)) {
 				auto singleType = source_engine::dmx::get_single_type(attrType);
-				auto &attr = el.attributes[name] = util::make_shared<source_engine::dmx::Attribute>();
+				auto &attr = el.attributes[name] = pragma::util::make_shared<source_engine::dmx::Attribute>();
 				attr->type = attrType;
-				attr->data = util::make_shared<std::vector<std::shared_ptr<source_engine::dmx::Attribute>>>();
+				attr->data = pragma::util::make_shared<std::vector<std::shared_ptr<source_engine::dmx::Attribute>>>();
 				auto &attributes = *static_cast<std::vector<std::shared_ptr<source_engine::dmx::Attribute>> *>(attr->data.get());
 
 				auto len = f->Read<int32_t>();
@@ -894,15 +894,15 @@ void source_engine::dmx::FileData::UpdateRootElement()
 	for(auto &el : m_elements)
 		fIterateChildren(*el);
 
-	auto attr = util::make_shared<Attribute>();
+	auto attr = pragma::util::make_shared<Attribute>();
 	attr->type = AttrType::Element;
-	attr->data = (m_elements.empty() == false) ? util::make_shared<source_engine::dmx::ElementRef>(m_elements.front()) : nullptr;
+	attr->data = (m_elements.empty() == false) ? pragma::util::make_shared<source_engine::dmx::ElementRef>(m_elements.front()) : nullptr;
 	m_rootAttribute = attr;
 }
 const std::vector<std::shared_ptr<source_engine::dmx::Element>> &source_engine::dmx::FileData::GetElements() const { return m_elements; }
 const std::shared_ptr<source_engine::dmx::Attribute> &source_engine::dmx::FileData::GetRootAttribute() const { return m_rootAttribute; }
 
-source_engine::dmx::Time source_engine::dmx::get_time(const std::string &value) { return get_time(util::to_int(value)); }
+source_engine::dmx::Time source_engine::dmx::get_time(const std::string &value) { return get_time(pragma::util::to_int(value)); }
 source_engine::dmx::Time source_engine::dmx::get_time(int32_t value) { return value / 10'000.0; }
 Quat source_engine::dmx::get_quaternion(const std::string &value)
 {

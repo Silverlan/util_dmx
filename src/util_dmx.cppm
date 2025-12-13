@@ -85,17 +85,17 @@ export namespace source_engine::dmx {
 		Matrix *GetMatrix();
 		UInt64 *GetUInt64();
 		UInt8 *GetUInt8();
-		std::vector<std::shared_ptr<dmx::Attribute>> *GetArray();
-		std::vector<std::shared_ptr<dmx::Attribute>> *GetArray(AttrType type);
+		std::vector<std::shared_ptr<Attribute>> *GetArray();
+		std::vector<std::shared_ptr<Attribute>> *GetArray(AttrType type);
 		void RemoveArrayValue(uint32_t idx);
-		void RemoveArrayValue(dmx::Attribute &attr);
-		void AddArrayValue(dmx::Attribute &attr);
+		void RemoveArrayValue(Attribute &attr);
+		void AddArrayValue(Attribute &attr);
 	};
 	struct Element : public std::enable_shared_from_this<Element> {
 		std::string type;
 		std::string name;
-		util::GUID GUID;
-		std::unordered_map<std::string, std::shared_ptr<dmx::Attribute>> attributes;
+		pragma::util::GUID GUID;
+		std::unordered_map<std::string, std::shared_ptr<Attribute>> attributes;
 		std::unordered_map<std::string, std::weak_ptr<Element>> nameToChildElement;
 
 		std::string GetGUIDAsString() const;

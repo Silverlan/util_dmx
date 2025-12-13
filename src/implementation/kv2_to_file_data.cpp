@@ -37,7 +37,7 @@ KV2ToDMXConverter KV2ToDMXConverter::Convert(const source_engine::dmx::KeyValues
 		if(item->value->GetType() == source_engine::dmx::KeyValues2::BaseElement::Type::Element)
 			conversionData.InitializeDMXElement(static_cast<source_engine::dmx::KeyValues2::Element &>(*item->value), el);
 		else
-			throw std::invalid_argument {"Object of type 'Element' expected as value for array, got type '" + std::to_string(umath::to_integral(item->value->GetType())) + "'!"};
+			throw std::invalid_argument {"Object of type 'Element' expected as value for array, got type '" + std::to_string(pragma::math::to_integral(item->value->GetType())) + "'!"};
 		conversionData.m_elements.push_back(el);
 	}
 
@@ -92,15 +92,15 @@ bool KV2ToDMXConverter::KV2StringToDMXAttribute(const source_engine::dmx::KeyVal
 	}
 	else if(type == "int") {
 		outAttribute.type = source_engine::dmx::AttrType::Int;
-		outAttribute.data = std::make_shared<source_engine::dmx::Int>(util::to_int(value));
+		outAttribute.data = std::make_shared<source_engine::dmx::Int>(pragma::util::to_int(value));
 	}
 	else if(type == "float") {
 		outAttribute.type = source_engine::dmx::AttrType::Float;
-		outAttribute.data = std::make_shared<source_engine::dmx::Float>(util::to_float(value));
+		outAttribute.data = std::make_shared<source_engine::dmx::Float>(pragma::util::to_float(value));
 	}
 	else if(type == "bool") {
 		outAttribute.type = source_engine::dmx::AttrType::Bool;
-		outAttribute.data = std::make_shared<source_engine::dmx::Bool>(util::to_boolean(value));
+		outAttribute.data = std::make_shared<source_engine::dmx::Bool>(pragma::util::to_boolean(value));
 	}
 	else if(type == "time") {
 		outAttribute.type = source_engine::dmx::AttrType::Time;
@@ -109,7 +109,7 @@ bool KV2ToDMXConverter::KV2StringToDMXAttribute(const source_engine::dmx::KeyVal
 	else if(type == "color") {
 		outAttribute.type = source_engine::dmx::AttrType::Color;
 		source_engine::dmx::Color color {};
-		ustring::string_to_array<uint8_t>(value, color.data(), ustring::cstring_to_number<int8_t>, color.size());
+		pragma::string::string_to_array<uint8_t>(value, color.data(), pragma::string::cstring_to_number<int8_t>, color.size());
 		outAttribute.data = std::make_shared<source_engine::dmx::Color>(color);
 	}
 	else if(type == "binary") {
@@ -181,7 +181,7 @@ void KV2ToDMXConverter::KV2ArrayToDMXElement(const source_engine::dmx::KeyValues
 				break;
 			}
 		default:
-			throw std::invalid_argument {"Unexpected array item type " + std::to_string(umath::to_integral(arrayItem->GetType()))};
+			throw std::invalid_argument {"Unexpected array item type " + std::to_string(pragma::math::to_integral(arrayItem->GetType()))};
 		}
 	}
 }
@@ -220,7 +220,7 @@ void KV2ToDMXConverter::InitializeDMXElement(const source_engine::dmx::KeyValues
 			inOutElement->attributes.insert(std::make_pair(pair.first, attr));
 		}
 		else
-			throw std::invalid_argument {"DMX type '" + std::to_string(umath::to_integral(type)) + "' is currently not supported for KeyValues2 format!"};
+			throw std::invalid_argument {"DMX type '" + std::to_string(pragma::math::to_integral(type)) + "' is currently not supported for KeyValues2 format!"};
 	}
 }
 
