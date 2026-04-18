@@ -37,7 +37,7 @@ KV2ToDMXConverter KV2ToDMXConverter::Convert(const source_engine::dmx::KeyValues
 		if(item->value->GetType() == source_engine::dmx::KeyValues2::BaseElement::Type::Element)
 			conversionData.InitializeDMXElement(static_cast<source_engine::dmx::KeyValues2::Element &>(*item->value), el);
 		else
-			throw std::invalid_argument {"Object of type 'Element' expected as value for array, got type '" + std::to_string(pragma::math::to_integral(item->value->GetType())) + "'!"};
+			throw std::invalid_argument {"Object of type 'Element' expected as value for array, got type '" + pragma::util::to_string(pragma::math::to_integral(item->value->GetType())) + "'!"};
 		conversionData.m_elements.push_back(el);
 	}
 
@@ -181,7 +181,7 @@ void KV2ToDMXConverter::KV2ArrayToDMXElement(const source_engine::dmx::KeyValues
 				break;
 			}
 		default:
-			throw std::invalid_argument {"Unexpected array item type " + std::to_string(pragma::math::to_integral(arrayItem->GetType()))};
+			throw std::invalid_argument {"Unexpected array item type " + pragma::util::to_string(pragma::math::to_integral(arrayItem->GetType()))};
 		}
 	}
 }
@@ -220,7 +220,7 @@ void KV2ToDMXConverter::InitializeDMXElement(const source_engine::dmx::KeyValues
 			inOutElement->attributes.insert(std::make_pair(pair.first, attr));
 		}
 		else
-			throw std::invalid_argument {"DMX type '" + std::to_string(pragma::math::to_integral(type)) + "' is currently not supported for KeyValues2 format!"};
+			throw std::invalid_argument {"DMX type '" + pragma::util::to_string(pragma::math::to_integral(type)) + "' is currently not supported for KeyValues2 format!"};
 	}
 }
 

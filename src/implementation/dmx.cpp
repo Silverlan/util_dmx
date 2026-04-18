@@ -274,11 +274,11 @@ static std::string attr_value_to_string(const void *data, source_engine::dmx::At
 			return v.expired() ? "expired" : v.lock()->name;
 		}
 	case source_engine::dmx::AttrType::Int:
-		return std::to_string(*static_cast<const source_engine::dmx::Int *>(data));
+		return pragma::util::to_string(*static_cast<const source_engine::dmx::Int *>(data));
 	case source_engine::dmx::AttrType::Float:
-		return std::to_string(*static_cast<const source_engine::dmx::Float *>(data));
+		return pragma::util::to_string(*static_cast<const source_engine::dmx::Float *>(data));
 	case source_engine::dmx::AttrType::Bool:
-		return std::to_string(*static_cast<const source_engine::dmx::Bool *>(data));
+		return pragma::util::to_string(*static_cast<const source_engine::dmx::Bool *>(data));
 	case source_engine::dmx::AttrType::String:
 		return *static_cast<const source_engine::dmx::String *>(data);
 	case source_engine::dmx::AttrType::Binary:
@@ -287,49 +287,49 @@ static std::string attr_value_to_string(const void *data, source_engine::dmx::At
 			return pragma::util::get_pretty_bytes(v.size());
 		}
 	case source_engine::dmx::AttrType::Time:
-		return std::to_string(*static_cast<const source_engine::dmx::Time *>(data));
+		return pragma::util::to_string(*static_cast<const source_engine::dmx::Time *>(data));
 	case source_engine::dmx::AttrType::ObjectId:
 		return "ObjectId?";
 	case source_engine::dmx::AttrType::Color:
 		{
 			auto &col = *static_cast<const source_engine::dmx::Color *>(data);
-			return std::to_string(col.at(0)) + ' ' + std::to_string(col.at(1)) + ' ' + std::to_string(col.at(2)) + ' ' + std::to_string(col.at(3));
+			return pragma::util::to_string(col.at(0)) + ' ' + pragma::util::to_string(col.at(1)) + ' ' + pragma::util::to_string(col.at(2)) + ' ' + pragma::util::to_string(col.at(3));
 		}
 	case source_engine::dmx::AttrType::Vector2:
 		{
 			auto &v = *static_cast<const source_engine::dmx::Vector2 *>(data);
-			return std::to_string(v.x) + ' ' + std::to_string(v.y);
+			return pragma::util::to_string(v.x) + ' ' + pragma::util::to_string(v.y);
 		}
 	case source_engine::dmx::AttrType::Vector3:
 		{
 			auto &v = *static_cast<const source_engine::dmx::Vector3 *>(data);
-			return std::to_string(v.x) + ' ' + std::to_string(v.y) + ' ' + std::to_string(v.z);
+			return pragma::util::to_string(v.x) + ' ' + pragma::util::to_string(v.y) + ' ' + pragma::util::to_string(v.z);
 		}
 	case source_engine::dmx::AttrType::Vector4:
 		{
 			auto &v = *static_cast<const source_engine::dmx::Vector4 *>(data);
-			return std::to_string(v.x) + ' ' + std::to_string(v.y) + ' ' + std::to_string(v.z) + ' ' + std::to_string(v.w);
+			return pragma::util::to_string(v.x) + ' ' + pragma::util::to_string(v.y) + ' ' + pragma::util::to_string(v.z) + ' ' + pragma::util::to_string(v.w);
 		}
 	case source_engine::dmx::AttrType::Angle:
 		{
 			auto &v = *static_cast<const source_engine::dmx::Angle *>(data);
-			return std::to_string(v.p) + ' ' + std::to_string(v.y) + ' ' + std::to_string(v.r);
+			return pragma::util::to_string(v.p) + ' ' + pragma::util::to_string(v.y) + ' ' + pragma::util::to_string(v.r);
 		}
 	case source_engine::dmx::AttrType::Quaternion:
 		{
 			auto &v = *static_cast<const source_engine::dmx::Quaternion *>(data);
-			return std::to_string(v.x) + ' ' + std::to_string(v.y) + ' ' + std::to_string(v.z) + ' ' + std::to_string(v.w);
+			return pragma::util::to_string(v.x) + ' ' + pragma::util::to_string(v.y) + ' ' + pragma::util::to_string(v.z) + ' ' + pragma::util::to_string(v.w);
 		}
 	case source_engine::dmx::AttrType::Matrix:
 		{
 			auto &m = *static_cast<const source_engine::dmx::Matrix *>(data);
-			return std::to_string(m[0][0]) + ' ' + std::to_string(m[0][1]) + ' ' + std::to_string(m[0][2]) + ' ' + std::to_string(m[0][3]) + std::to_string(m[1][0]) + ' ' + std::to_string(m[1][1]) + ' ' + std::to_string(m[1][2]) + ' ' + std::to_string(m[1][3]) + std::to_string(m[2][0])
-			  + ' ' + std::to_string(m[2][1]) + ' ' + std::to_string(m[2][2]) + ' ' + std::to_string(m[2][3]) + std::to_string(m[3][0]) + ' ' + std::to_string(m[3][1]) + ' ' + std::to_string(m[3][2]) + ' ' + std::to_string(m[3][3]);
+			return pragma::util::to_string(m[0][0]) + ' ' + pragma::util::to_string(m[0][1]) + ' ' + pragma::util::to_string(m[0][2]) + ' ' + pragma::util::to_string(m[0][3]) + pragma::util::to_string(m[1][0]) + ' ' + pragma::util::to_string(m[1][1]) + ' ' + pragma::util::to_string(m[1][2]) + ' ' + pragma::util::to_string(m[1][3]) + pragma::util::to_string(m[2][0])
+			  + ' ' + pragma::util::to_string(m[2][1]) + ' ' + pragma::util::to_string(m[2][2]) + ' ' + pragma::util::to_string(m[2][3]) + pragma::util::to_string(m[3][0]) + ' ' + pragma::util::to_string(m[3][1]) + ' ' + pragma::util::to_string(m[3][2]) + ' ' + pragma::util::to_string(m[3][3]);
 		}
 	case source_engine::dmx::AttrType::UInt64:
-		return std::to_string(*static_cast<const source_engine::dmx::UInt64 *>(data));
+		return pragma::util::to_string(*static_cast<const source_engine::dmx::UInt64 *>(data));
 	case source_engine::dmx::AttrType::UInt8:
-		return std::to_string(*static_cast<const source_engine::dmx::UInt8 *>(data));
+		return pragma::util::to_string(*static_cast<const source_engine::dmx::UInt8 *>(data));
 	case source_engine::dmx::AttrType::Invalid:
 		return "Invalid";
 	default:
@@ -661,7 +661,7 @@ std::shared_ptr<source_engine::dmx::FileData> source_engine::dmx::FileData::Load
 		throw std::runtime_error("Invalid dmx header: \"" + dmxHeader.header + "\"!");
 
 	if(encodingVersion >= 9) {
-		throw std::runtime_error("Unsupported dmx format version " + std::to_string(encodingVersion) + "!");
+		throw std::runtime_error("Unsupported dmx format version " + pragma::util::to_string(encodingVersion) + "!");
 
 		// TODO: Read prefix attributes
 	}
@@ -777,7 +777,7 @@ std::shared_ptr<source_engine::dmx::FileData> source_engine::dmx::FileData::Load
 				break;
 			}
 		default:
-			throw std::logic_error {"Unsupported DMX data type '" + std::to_string(pragma::math::to_integral(type)) + "'"};
+			throw std::logic_error {"Unsupported DMX data type '" + pragma::util::to_string(pragma::math::to_integral(type)) + "'"};
 		}
 		return attr;
 	};
